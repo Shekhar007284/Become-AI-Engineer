@@ -1,1 +1,23 @@
+# asyncio VS multithreading VS multiprocessing
 
+import asyncio
+
+async def fetch_data():
+    print("API calling began")
+    await asyncio.sleep(5)
+    print("Response received")
+
+async def retrieve():
+    print("Retrieval initiated")
+    await asyncio.sleep(5)
+    print("Retrieved top 5 chunks")
+
+async def main():
+    fetch_data()
+    retrieve():
+    async.gather(
+       fetch_data(),
+       retrieve()
+)
+
+async.run(main())
