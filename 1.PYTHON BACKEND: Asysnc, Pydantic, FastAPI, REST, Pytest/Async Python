@@ -1,16 +1,15 @@
 
 #CONCURRENT OPERATIONS(1 core run tasks concurrently pausing and resuming tasks)
 CORE 1 = |   pizzaA   |      pizzaB   |    pizzaA   |    pizzaB    |  = 5s
-#MULTITHREADING
 
 import asyncio
 
-async def pizzaA():
+async def pizzaA():   #Coroutine 1
     print("PizzaA inside microwave")
     await asyncio.sleep(5)
     print("PizzaA baked, now take it out from microwave")
 
-async def pizzaB():
+async def pizzaB():   #Coroutine 2
     print("PizzaB prep initiated")
     await asyncio.sleep(5)
     print("PizzaB microwaved , now take it out")
