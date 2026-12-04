@@ -1,0 +1,42 @@
+#AI Chatbot Validator
+from pydantic import BaseModel, field_validator, Field
+
+
+class ChatRequest(BaseModel):
+    user_id : int = Field(ge=0)
+    question : str = Field(min_length=5, max_length=500)
+    model : str = "gpt-4.1-mini"
+    temperature : float = Field(ge=0, le=2)
+    conversation_id : int
+    max_tokens : int = Field(ge=1, le=4000)
+
+    @field_validator("question")
+    @classmethod
+    def answer_checker(cls, value):
+        value = value.strip()
+        if not value:
+            raise ValueError("Can't leave blank")
+        return value
+
+def validator(data : ChatRequest):
+    print(data.user_id)
+    print(data.question)
+    print(data.model)
+    print(data.temperature)
+    print(data.conversation_id)
+    print(data.max_tokens)
+
+if __name__ == "__main__" :
+    user_request = {
+        "user_id" : 3289,
+        "question" : "huidaijnciow cdniojcne",
+        "model" : "gpt-4.1-mini",
+        "temperature" : 0.7,
+        "conversation_id" : 5216,
+        "max_tokens" : 500
+    }
+    validated_response = ChatRequest(**user_request)
+    print(validator(validated_response))
+
+
+     
