@@ -1,4 +1,7 @@
 
+#CONCURRENT OPERATIONS(1 core run tasks concurrently pausing and resuming tasks)
+CORE 1 = |   pizzaA   |      pizzaB   |    pizzaA   |    pizzaB    |  = 5s
+#MULTITHREADING
 
 import asyncio
 
@@ -19,3 +22,22 @@ async def main():
 )
 
 async.run(main())
+
+#CPU-BOUND OPERATION(Sequential running), this program will use 4 cores simultaneously to perform heavy calculations
+CORE 1 = 1-25
+CORE 2 = 25-50
+CORE 3 = 50-75
+CORE 4 = 75-100
+# MULTIPROCESSING
+
+def calculate():
+    total = 0
+    for i in range(100):
+        total += i
+    return total
+
+def main():
+   print(calculate())
+
+main()
+
