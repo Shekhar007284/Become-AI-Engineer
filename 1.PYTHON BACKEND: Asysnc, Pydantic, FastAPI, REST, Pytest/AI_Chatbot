@@ -1,1 +1,12 @@
+##FastAPI (about 60 min)
 
+Do the official FastAPI tutorial up to and including these sections. It's free and very good.
+
+First steps, path and query parameters, request body
+Response models and status codes
+Handling errors (HTTPException) and custom exception handlers
+Dependencies (Depends)
+Background tasks
+Lifespan events (create and close one shared httpx.AsyncClient at startup and shutdown)
+
+Know the difference: def endpoints run in a threadpool, and async def endpoints run on the event loop. A blocking call inside async def stalls every request.
